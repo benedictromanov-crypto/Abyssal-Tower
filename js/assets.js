@@ -17,6 +17,9 @@ window.Tower.Assets = {
       portrait: './assets/ui/bastardo_retrato.png'
     }
   },
+  backgrounds: {
+    selecao: './assets/backgrounds/selecao.jpg'
+  },
   ui: {
     skillPerfurar: './assets/ui/skill_perfurar.png'
   },

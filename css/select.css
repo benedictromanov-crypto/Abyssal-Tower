@@ -11,6 +11,15 @@
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+/* fundo (imagem vem de Tower.Assets via --sel-bg) */
+
+.sel.has-bg {
+  background:
+    linear-gradient(to right, rgba(11, 10, 9, 0) 35%, rgba(11, 10, 9, 0.85) 62%),
+    var(--sel-bg) center bottom / cover no-repeat,
+    #0b0a09;
+}
+
 /* ---------- Palco ---------- */
 
 .sel-stage {
@@ -278,6 +287,12 @@
     grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr);
   }
   .sel-panel { padding: 0.6rem 1rem 1rem; justify-content: flex-start; }
+  .sel.has-bg {
+    background:
+      linear-gradient(to bottom, rgba(11, 10, 9, 0) 38%, rgba(11, 10, 9, 0.92) 52%),
+      var(--sel-bg) center top / auto 55% no-repeat,
+      #0b0a09;
+  }
 }
 
 /* telas baixas (paisagem de celular) */

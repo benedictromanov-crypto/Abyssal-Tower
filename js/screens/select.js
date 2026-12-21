@@ -58,6 +58,12 @@ window.Tower = window.Tower || {};
 
     /* DOM */
     var screen = el('div', 'sel');
+    if (T.Assets.backgrounds && T.Assets.backgrounds.selecao) {
+      // url() em variável CSS resolve relativo ao .css; resolve contra a página
+      var bgUrl = new URL(T.Assets.backgrounds.selecao, document.baseURI).href;
+      screen.style.setProperty('--sel-bg', 'url("' + bgUrl + '")');
+      screen.classList.add('has-bg');
+    }
 
     var stage = el('div', 'sel-stage');
     var msg = el('div', 'sel-stage-msg');
