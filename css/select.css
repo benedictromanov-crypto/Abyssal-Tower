@@ -1,0 +1,295 @@
+/* Tela de seleção de classe */
+
+.sel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background:
+    radial-gradient(ellipse at 30% 55%, #34302b 0%, #1a1816 45%, #0b0a09 100%);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---------- Palco ---------- */
+
+.sel-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sel-stage::before {          /* chão */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 22%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sel-stage::after {           /* vinheta */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.75) 100%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.sel-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 350ms ease-out;
+}
+
+.sel-hero.on { opacity: 1; }
+
+.sel-stage-msg {
+  position: absolute;
+  left: 8%; right: 8%;
+  top: 45%;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--blood-hi);
+  z-index: 7;
+}
+
+/* seletor de classe (setas) */
+
+.sel-pick {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  z-index: 8;
+}
+
+.sel-pick[hidden] { display: none; }
+
+.sel-arrow {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--stone-2);
+  border: 2px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sel-arrow:active { background: var(--stone); border-color: var(--gold); }
+
+.sel-pick-name {
+  min-width: 9rem;
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+/* ---------- Painel ---------- */
+
+.sel-panel {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem 1rem 0.4rem;
+  overflow-y: auto;
+  justify-content: center;
+}
+
+.sel-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.sel-sub {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: -0.4rem;
+}
+
+.sel-card {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.7rem;
+  background: rgba(26, 24, 22, 0.85);
+  border: 2px solid var(--iron);
+  box-shadow: inset 0 0 0 1px #000, 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.sel-portrait {
+  width: 5.2rem;
+  height: 5.2rem;
+  border: 2px solid var(--gold-dim);
+  background: #000;
+  overflow: hidden;
+}
+
+.sel-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sel-class {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.sel-attack {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--text-dim);
+}
+
+.sel-attack b {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.sel-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.sel-stat {
+  padding: 0.25rem 0.2rem;
+  text-align: center;
+  background: var(--stone-2);
+  border: 1px solid var(--stone);
+}
+
+.sel-stat span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.sel-stat b {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+/* nome + iniciar */
+
+.sel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sel-field label {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.sel-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  background: #000;
+  border: 2px solid var(--iron);
+  outline: none;
+  border-radius: 0;
+}
+
+.sel-input:focus { border-color: var(--gold); }
+
+.sel-input::placeholder {
+  color: #4f4a40;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+.sel-start {
+  padding: 0.75rem 1rem;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: linear-gradient(to bottom, var(--blood-hi), var(--blood));
+  border: 2px solid var(--gold-dim);
+  box-shadow: inset 0 0 0 1px #000;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.sel-start:active { filter: brightness(0.85); }
+
+.sel-start:disabled {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+}
+
+.sel-status {
+  min-height: 1.1em;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--amber);
+}
+
+.sel-status.err { color: var(--blood-hi); }
+
+/* ---------- Retrato (celular em pé) ---------- */
+
+@media (orientation: portrait) {
+  .sel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .sel-panel { padding: 0.6rem 1rem 1rem; justify-content: flex-start; }
+}
+
+/* telas baixas (paisagem de celular) */
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .sel-panel { gap: 0.4rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .sel-title { font-size: 0.95rem; }
+  .sel-sub { display: none; }
+  .sel-card { grid-template-columns: 3.6rem minmax(0, 1fr); padding: 0.45rem; }
+  .sel-portrait { width: 3.6rem; height: 3.6rem; }
+  .sel-class { font-size: 0.95rem; }
+  .sel-attack { font-size: 0.85rem; }
+  .sel-input { padding: 0.4rem 0.6rem; font-size: 1rem; }
+  .sel-start { padding: 0.5rem 1rem; font-size: 1rem; }
+}
